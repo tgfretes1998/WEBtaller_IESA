@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IESA - Portal Educativo Integrador</title>
+
+  <!-- =======================================================
+       PROYECTO FINAL INTEGRADOR - IESA
+       Incluye:
+       - Clima en vivo
+       - Unidad 6 (IA)
+       - Registro de alumnos
+       - Preguntas sobre IA
+  ======================================================= -->
+
+  <style>
+    body {
+      background-color: #d9d9d9;
+      font-family: 'Arial', sans-serif;
+      color: #222;
+      margin: 0;
+      padding: 0;
+      text-align: center;
+    }
+
+    header {
+      background-color: #800000;
+      color: white;
+      padding: 20px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    nav {
+      background-color: #f5f5f5;
+      padding: 10px;
+      border-bottom: 2px solid #800000;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: white;
+      background-color: #2e8b57;
+      border: 2px solid black;
+      padding: 8px 15px;
+      border-radius: 5px;
+      margin: 0 5px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #3cb371;
+    }
+
+    section {
+      padding: 40px 25px;
+    }
+
+    h1, h2 {
+      color: #800000;
+    }
+
+    p {
+      width: 80%;
+      margin: 10px auto;
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    img {
+      width: 400px;
+      border-radius: 10px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin: 15px;
+    }
+
+    form {
+      background-color: white;
+      width: 400px;
+      margin: 20px auto;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      text-align: left;
+    }
+
+    label {
+      font-weight: bold;
+      display: block;
+      margin-top: 10px;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 95%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #333;
+      border-radius: 5px;
+    }
+
+    button {
+      display: block;
+      margin: 15px auto 0;
+      background-color: #2e8b57;
+      color: white;
+      border: 2px solid black;
+      padding: 10px 20px;
+      border-radius: 5px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background-color: #3cb371;
+    }
+
+    table {
+      width: 80%;
+      margin: 25px auto;
+      border-collapse: collapse;
+      background-color: #fff;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    th, td {
+      border: 1px solid #aaa;
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      background-color: #800000;
+      color: white;
+    }
+
+    tr:nth-child(even) {
+      background-color: #f2f2f2;
+    }
+
+    footer {
+      background-color: #800000;
+      color: white;
+      padding: 15px;
+      margin-top: 40px;
+      font-size: 14px;
+    }
+
+    #weatherResult {
+      margin-top: 20px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #respuestaIA {
+      margin-top: 15px;
+      background-color: #ffffff;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+      width: 80%;
+      margin-left: auto;
+      margin-right: auto;
+      font-size: 17px;
+      text-align: justify;
+    }
+
+    @media (max-width: 768px) {
+      img { width: 90%; }
+      form { width: 90%; }
+      table { width: 95%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>INSTITUTO DE ESTUDIOS SUPERIORES ARGENTINOS (IESA)</header>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#unidad6">Unidad 6 - IA</a>
+    <a href="#carga">Carga de Alumnos</a>
+  </nav>
+
+  <!-- SECCIÓN INICIO -->
+  <section id="inicio">
+    <h2>🏫 Instituto IESA</h2>
+    <img src="https://iesaeducativo.com/_next/image?url=%2Flogo%20negro.png&w=640&q=75" alt="Logo IESA">
+    <p>El <b>Instituto de Estudios Superiores Argentinos</b> forma técnicos superiores con orientación práctica en el ámbito tecnológico.</p>
+
+    <h2>💻 Carrera: Técnico Superior en Análisis de Sistemas</h2>
+    <img src="https://images.pexels.com/photos/1181675/pexels-photo-1181675.jpeg" alt="Programadores">
+    <p>Forma profesionales capaces de diseñar, desarrollar y mantener sistemas informáticos aplicando conocimientos de programación y redes.</p>
+
+    <h2>🧑‍💻 Laboratorios de Computación</h2>
+    <img src="https://images.pexels.com/photos/3184662/pexels-photo-3184662.jpeg" alt="Laboratorio de computación">
+    <p>Equipados con tecnología moderna, donde los alumnos desarrollan proyectos y practican con entornos de desarrollo reales.</p>
+
+    <h2>🌦 Clima Actual</h2>
+    <input type="text" id="cityInput" placeholder="Ej: Posadas, Misiones">
+    <button onclick="getWeather()">Buscar Clima</button>
+    <div id="weatherResult"></div>
+  </section>
+
+  <!-- UNIDAD 6: INTELIGENCIA ARTIFICIAL -->
+  <section id="unidad6">
+    <h2>🧠 Unidad 6: Inteligencia Artificial Generativa</h2>
+    <p>
+      La <b>IA Generativa</b> utiliza redes neuronales y aprendizaje automático para crear nuevos contenidos, como textos, imágenes o música.  
+      Es una herramienta poderosa para el análisis, la creatividad y la innovación.
+    </p>
+
+    <ul style="text-align:left; display:inline-block;">
+      <li><b>ChatGPT:</b> genera respuestas y explicaciones en lenguaje natural.</li>
+      <li><b>DALL·E:</b> crea imágenes a partir de descripciones.</li>
+      <li><b>GitHub Copilot:</b> asiste en la escritura de código.</li>
+      <li><b>Midjourney:</b> genera arte digital avanzado.</li>
+    </ul>
+
+    <h3>💬 Consultas sobre Inteligencia Artificial</h3>
+    <p>Completá el siguiente formulario para hacer una pregunta sobre IA:</p>
+
+    <!-- FORMULARIO DE PREGUNTAS IA -->
+    <form id="formIA">
+      <label for="pregunta">Tu pregunta sobre IA:</label>
+      <textarea id="pregunta" rows="4" placeholder="Ejemplo: ¿Qué es el aprendizaje automático?" required></textarea>
+      <button type="submit">Responder</button>
+    </form>
+
+    <div id="respuestaIA"></div>
+  </section>
+
+  <!-- FORMULARIO DE ALUMNOS -->
+  <section id="carga">
+    <h2>📘 Registro de Alumnos</h2>
+    <form id="formAlumno">
+      <label for="nombre">Nombre:</label>
+      <input type="text" id="nombre" required>
+
+      <label for="apellido">Apellido:</label>
+      <input type="text" id="apellido" required>
+
+      <label for="dni">DNI:</label>
+      <input type="text" id="dni" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="curso">Curso:</label>
+      <select id="curso" required>
+        <option value="">Seleccione un curso...</option>
+        <option value="Generación de IA">Generación de IA</option>
+        <option value="Redes">Redes</option>
+        <option value="Taller de Computación">Taller de Computación</option>
+        <option value="Laboratorio de Programación">Laboratorio de Programación</option>
+      </select>
+
+      <button type="submit">Guardar Alumno</button>
+    </form>
+
+    <h3>📋 Alumnos Registrados</h3>
+    <table id="tablaAlumnos">
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>DNI</th>
+          <th>Email</th>
+          <th>Curso</th>
+          <th>Acción</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <footer>
+    © 2025 Instituto de Estudios Superiores Argentinos (IESA) — Proyecto Final Integrador
+  </footer>
+
+  <!-- ======================== JAVASCRIPT ======================== -->
+  <script>
+    /* === CLIMA === */
+    async function getWeather() {
+      const city = document.getElementById("cityInput").value;
+      const result = document.getElementById("weatherResult");
+      if (!city) return result.innerHTML = "⚠️ Ingresá una ciudad.";
+
+      const apiKey = "4d5b5b9a623a47b6b1d6ee3c3dd21e2b";
+      const url = `https://api.openweathermap.org/data/2.5/weather?q=${city}&units=metric&lang=es&appid=${apiKey}`;
+      try {
+        const res = await fetch(url);
+        const data = await res.json();
+        if (data.cod === 200) {
+          result.innerHTML = `🌍 ${data.name}<br>🌡 ${data.main.temp}°C<br>☁️ ${data.weather[0].description}`;
+        } else result.innerHTML = "❌ Ciudad no encontrada.";
+      } catch {
+        result.innerHTML = "⚠️ Error al obtener los datos.";
+      }
+    }
+
+    /* === IA SIMPLIFICADA === */
+    document.getElementById("formIA").addEventListener("submit", e => {
+      e.preventDefault();
+      const pregunta = document.getElementById("pregunta").value.toLowerCase();
+      const respuestaDiv = document.getElementById("respuestaIA");
+
+      let respuesta = "🤖 No tengo una respuesta específica, pero la IA se relaciona con el uso de máquinas para imitar procesos humanos.";
+
+      if (pregunta.includes("qué es la ia") || pregunta.includes("inteligencia artificial"))
+        respuesta = "La Inteligencia Artificial es una rama de la informática que busca crear sistemas capaces de razonar, aprender y resolver problemas como un ser humano.";
+      else if (pregunta.includes("machine learning") || pregunta.includes("aprendizaje automático"))
+        respuesta = "El aprendizaje automático es una técnica de la IA que permite a las computadoras aprender de los datos sin ser programadas explícitamente.";
+      else if (pregunta.includes("red neuronal") || pregunta.includes("neuronales"))
+        respuesta = "Las redes neuronales son modelos inspirados en el cerebro humano que procesan información y detectan patrones para tomar decisiones.";
+      else if (pregunta.includes("chatgpt"))
+        respuesta = "ChatGPT es una IA desarrollada por OpenAI capaz de mantener conversaciones, generar textos y ayudar en tareas educativas o de programación.";
+      else if (pregunta.includes("ventajas"))
+        respuesta = "Las ventajas de la IA incluyen automatización de tareas, análisis de grandes volúmenes de datos y asistencia en la toma de decisiones.";
+      else if (pregunta.includes("riesgos") || pregunta.includes("ética"))
+        respuesta = "Los riesgos de la IA incluyen el uso indebido de datos, la pérdida de empleos automatizados y los dilemas éticos sobre el control y la privacidad.";
+
+      respuestaDiv.innerHTML = `<b>Respuesta:</b> ${respuesta}`;
+      e.target.reset();
+    });
+
+    /* === ALUMNOS (LocalStorage) === */
+    const STORAGE_KEY = "alumnosIESA";
+    const formAlumno = document.getElementById("formAlumno");
+    const tablaBody = document.querySelector("#tablaAlumnos tbody");
+
+    function cargarAlumnos() {
+      const alumnos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      tablaBody.innerHTML = "";
+      alumnos.forEach((a, i) => {
+        const fila = document.createElement("tr");
+        fila.innerHTML = `
+          <td>${a.nombre}</td>
+          <td>${a.apellido}</td>
+          <td>${a.dni}</td>
+          <td>${a.email}</td>
+          <td>${a.curso}</td>
+          <td><button onclick="borrarAlumno(${i})">Borrar</button></td>`;
+        tablaBody.appendChild(fila);
+      });
+    }
+
+    formAlumno.addEventListener("submit", e => {
+      e.preventDefault();
+      const alumno = {
+        nombre: nombre.value,
+        apellido: apellido.value,
+        dni: dni.value,
+        email: email.value,
+        curso: curso.value
+      };
+      const alumnos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      alumnos.push(alumno);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(alumnos));
+      formAlumno.reset();
+      cargarAlumnos();
+    });
+
+    function borrarAlumno(i) {
+      const alumnos = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+      alumnos.splice(i, 1);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(alumnos));
+      cargarAlumnos();
+    }
+
+    cargarAlumnos();
+  </script>
+</body>
+</html>
+
